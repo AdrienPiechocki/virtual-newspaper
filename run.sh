@@ -8,6 +8,12 @@ set +a
 
 source .venv/bin/activate
 
+# Synchronise les navigateurs Playwright avec la version du paquet installée.
+# Idempotent : ne télécharge rien si la bonne révision est déjà présente,
+# et supprime automatiquement les anciennes révisions devenues inutiles.
+python -m playwright install chromium \
+    || echo "⚠  playwright install a échoué — les scrapers navigateur risquent de planter"
+
 python -m scripts.articles.rss_reader https://fr.linuxadictos.com/ https://www.lemonde.fr/rss/en_continu.xml https://www.franceinfo.fr/titres.rss
 python -m scripts.linkedin.linkedin_scraper
 python -m scripts.steam.steam_trending
